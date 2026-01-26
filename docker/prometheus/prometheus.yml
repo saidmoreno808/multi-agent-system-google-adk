@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: 'adk_agents'
+    static_configs:
+      - targets: ['coordinator-agent:8001', 'doc-intel-agent:8002', 'research-agent:8003']

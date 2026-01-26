@@ -1,0 +1,19 @@
+REPORTE ESTRATEGICO: ADOPCION DE INTELIGENCIA ARTIFICIAL EN DEACERO
+
+1. CONTEXTO
+La empresa DEACERO busca implementar soluciones de IA generativa 
+para optimizar sus procesos de manufactura de acero.
+
+2. AREAS DE OPORTUNIDAD
+- Mantenimiento predictivo de maquinaria
+- Control de calidad automatizado con vision por computadora
+- Optimizacion de cadena de suministro
+- Chatbots para atencion a clientes B2B
+
+3. TECNOLOGIAS A EVALUAR
+- Google Vertex AI para modelos de ML
+- Computer Vision para inspeccion de productos
+- LLMs para documentacion tecnica
+
+4. SIGUIENTE PASO
+Investigar casos de exito de IA en la industria del acero.

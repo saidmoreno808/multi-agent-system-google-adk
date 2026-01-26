@@ -1,0 +1,116 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5673:5672" # AMQP protocol port mapped to 5673
+      - "15673:15672" # Management UI mapped to 15673
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: [ "CMD", "rabbitmq-diagnostics", "-q", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - adk-network
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6380:6379" # Redis mapped to 6380
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - adk-network
+
+  coordinator-agent:
+    build:
+      context: .
+      dockerfile: agents/coordinator/Dockerfile
+    ports:
+      - "8011:8001" # Remapped to 8011
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - MODEL_NAME=${MODEL_NAME}
+      - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672/
+      - REDIS_URL=redis://redis:6379/0
+      - PYTHONPATH=/app
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - adk-network
+    # Removed volume mounts to avoid host file conflicts
+    env_file: .env
+
+  doc-intel-agent:
+    build:
+      context: .
+      dockerfile: agents/document_intel/Dockerfile
+    ports:
+      - "8012:8002" # Remapped to 8012
+    environment:
+      - PORT=8002
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - MODEL_NAME=${MODEL_NAME}
+      - REDIS_URL=redis://redis:6379/0
+      - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672/
+      - PYTHONPATH=/app
+    networks:
+      - adk-network
+    env_file: .env
+
+  research-agent:
+    build:
+      context: .
+      dockerfile: agents/deep_research/Dockerfile
+    ports:
+      - "8013:8003" # Remapped to 8013
+    environment:
+      - PORT=8003
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - MODEL_NAME=${MODEL_NAME}
+      - REDIS_URL=redis://redis:6379/0
+      - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672/
+      - PYTHONPATH=/app
+    networks:
+      - adk-network
+    env_file: .env
+
+  # OBSERVABILITY STACK
+  prometheus:
+    image: prom/prometheus
+    ports:
+      - "9091:9090" # Prometheus mapped to 9091
+    volumes:
+      - ./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      - adk-network
+
+  grafana:
+    image: grafana/grafana
+    user: "0"
+    ports:
+      - "3005:3000" # Grafana mapped to 3005
+    volumes:
+      - ./docker/grafana/provisioning:/etc/grafana/provisioning
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    depends_on:
+      - prometheus
+    networks:
+      - adk-network
+
+networks:
+  adk-network:
+    driver: bridge
+
+volumes:
+  rabbitmq_data:
+  redis_data:

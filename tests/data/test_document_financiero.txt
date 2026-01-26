@@ -1,0 +1,39 @@
+INFORME TRIMESTRAL Q4 2024 - DEACERO
+=====================================
+
+RESUMEN EJECUTIVO:
+Este informe presenta los resultados financieros del cuarto trimestre de 2024.
+
+METRICAS CLAVE:
+- Ingresos totales: $15.2 millones USD (aumento del 23% YoY)
+- Margen operativo: 18.5%
+- Nuevos clientes corporativos: 450 empresas
+- Tasa de retencion de clientes: 94%
+
+ANALISIS POR SEGMENTO DE NEGOCIO:
+1. Sector Tecnologia: $8.5M (56% del total)
+   - Cloud Computing: $4.2M
+   - Inteligencia Artificial: $2.8M
+   - Ciberseguridad: $1.5M
+
+2. Sector Financiero: $4.2M (28% del total)
+   - Banca Digital: $2.5M
+   - Fintech: $1.7M
+
+3. Sector Retail: $2.5M (16% del total)
+   - E-commerce: $1.8M
+   - Punto de Venta: $0.7M
+
+PROYECCIONES 2025:
+- Crecimiento esperado: 25-30%
+- Nuevos mercados objetivo: LATAM y Europa
+- Inversion planificada en I+D: $3M
+- Contrataciones previstas: 150 empleados
+
+CONCLUSIONES Y RECOMENDACIONES:
+El rendimiento del Q4 supera las expectativas iniciales.
+Se recomienda expandir operaciones en el sector de IA.
+Priorizar la expansion hacia el mercado latinoamericano.
+
+Elaborado por: Direccion Financiera
+Fecha: Enero 2025

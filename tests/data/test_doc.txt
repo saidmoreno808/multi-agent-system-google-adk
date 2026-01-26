@@ -1,0 +1,6 @@
+Este es un documento de prueba para verificar el Agente de Inteligencia Documental.
+Contiene información financiera ficticia:
+- Empresa: TechCorp S.A.
+- Fecha: 24 de Enero de 2026
+- Monto Total: $50,000 USD
+- Concepto: Servicios de Consultoría de IA
