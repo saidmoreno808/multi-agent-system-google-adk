@@ -121,6 +121,7 @@ secrets/
 *.key
 credentials.json
 service-account.json
+.claude/settings.json
 
 # ===========================================
 # Build Outputs
