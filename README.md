@@ -155,7 +155,7 @@ GET /         - Status info
 
 Ver [.env.example](.env.example) para todas las opciones.
 
-## Requisitos Cumplidos
+
 
 ### Funcionales
 - 3 agentes especializados (Coordinator, Document Intel, Deep Research)
