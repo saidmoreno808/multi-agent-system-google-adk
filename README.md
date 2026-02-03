@@ -179,4 +179,6 @@ MIT License
 
 ---
 
-**Desarrollado para la Prueba Tecnica DEACERO**
+**Proyecto de Demostración: Arquitectura Multi-Agente con Google ADK**
+
+Sistema de IA modular y escalable diseñado para procesamiento de documentos e investigación profunda, implementado siguiendo las mejores prácticas de desarrollo cloud-native.

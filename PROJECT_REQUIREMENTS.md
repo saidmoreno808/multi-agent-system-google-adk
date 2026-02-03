@@ -1,4 +1,5 @@
-# Prueba Técnica: Sistema Multi-Agente con Google ADK
+# Requisitos Técnicos del Proyecto
+## Sistema Multi-Agente con Google ADK
 
 ## 🎯 Objetivo
 
@@ -6,50 +7,50 @@ Diseñar e implementar un sistema de inteligencia artificial basado en arquitect
 
 ## 📋 Contexto
 
-Nuestra empresa necesita un sistema de IA que pueda manejar consultas complejas que requieren:
+Este proyecto presenta un sistema de IA que puede manejar consultas complejas que requieren:
 - Procesamiento de documentos multimodales (PDFs, imágenes, hojas de cálculo)
 - Investigación profunda en múltiples fuentes
 - Síntesis de información de diferentes dominios
 - Respuestas contextuales y coherentes
 
-El sistema debe ser escalable, production-ready, y desplegable en la nube.
+El sistema es escalable, production-ready, y desplegable en la nube.
 
-## 🎓 Desafío
+## 🎓 Características Implementadas
 
-Debes diseñar y construir un sistema multi-agente que cumpla con los siguientes requisitos.
+El sistema implementa los siguientes componentes clave.
 
 ## 📝 Requisitos Funcionales
 
 ### 1. Arquitectura Multi-Agente
 
-Implementar **al menos 3 agentes especializados**:
+Implementa **3 agentes especializados**:
 
 1. **Agente General/Coordinador**
    - Punto de entrada del sistema
-   - Debe clasificar intenciones de usuarios
-   - Debe decidir qué agentes invocar
-   - Debe sintetizar respuestas de múltiples agentes
+   - Clasifica intenciones de usuarios
+   - Decide qué agentes invocar
+   - Sintetiza respuestas de múltiples agentes
 
 2. **Agente de Procesamiento de Documentos**
-   - Debe procesar PDFs, imágenes, y otros formatos
-   - Debe extraer información estructurada
-   - Debe generar resúmenes y análisis
-   - Capacidades multimodales requeridas
+   - Procesa PDFs, imágenes, y otros formatos
+   - Extrae información estructurada
+   - Genera resúmenes y análisis
+   - Capacidades multimodales implementadas
 
 3. **Agente de Investigación (Deep Research)**
-   - Debe buscar información en múltiples fuentes
-   - Debe verificar y sintetizar información
-   - Debe proporcionar referencias y citations
+   - Busca información en múltiples fuentes
+   - Verifica y sintetiza información
+   - Proporciona referencias y citations
    - Investigación iterativa profunda
 
 ### 2. Comunicación Inter-Agente
 
-Los agentes deben poder:
-- **Comunicarse entre sí** de manera asíncrona
-- **Compartir contexto** de conversaciones
-- **Colaborar** en tareas complejas
+Los agentes implementan:
+- **Comunicación asíncrona** entre agentes
+- **Contexto compartido** de conversaciones
+- **Colaboración** en tareas complejas
 
-**Ejemplo esperado**:
+**Flujo implementado**:
 ```
 Usuario sube un documento técnico
 → Agente de Documentos procesa y extrae temas clave
@@ -59,48 +60,47 @@ Usuario sube un documento técnico
 → Usuario recibe análisis comprehensivo
 ```
 
-### 3. Tecnologías Requeridas
+### 3. Tecnologías Implementadas
 
-**Obligatorias**:
-- ✅ **Google ADK (Agent Development Kit)** para implementación de agentes
-- ✅ **Gemini** como modelo de IA (puede usar API key gratuita para desarrollo)
+**Stack tecnológico**:
+- ✅ **Google ADK (Agent Development Kit)** v1.23.0 para implementación de agentes
+- ✅ **Gemini** como modelo de IA (con google_search grounding)
 - ✅ **Docker** - Sistema completamente containerizado
 - ✅ **Terraform** - Infraestructura como código para GCP
 - ✅ **Google Cloud Platform** - Arquitectura cloud-native
 
-**Libertad de elección**:
-- Message bus/queue system (Pub/Sub, RabbitMQ, etc.)
-- Context store (Firestore, Redis, PostgreSQL, etc.)
-- API framework (FastAPI, Flask, etc.)
-- Cualquier otra tecnología que consideres apropiada
+**Infraestructura de soporte**:
+- RabbitMQ para message bus/queue system
+- Redis para context store
+- FastAPI como API framework
 
-### 4. Preparación para Producción
+### 4. Arquitectura Production-Ready
 
-El sistema debe estar **preparado para migrar** de Gemini API Key (gratis) a Vertex AI (producción):
-- Diseño que permita cambiar entre backends
+El sistema está **diseñado para migrar** de Gemini API Key (desarrollo) a Vertex AI (producción):
+- Diseño que permite cambiar entre backends
 - Sin necesidad de reescribir código de agentes
-- Documentación del proceso de migración
+- Documentación del proceso de migración incluida
 
 ### 5. Infraestructura
 
-Debes proporcionar:
+Incluye:
 - ✅ Configuración de Docker completa
 - ✅ Código Terraform para desplegar en GCP
-- ✅ Sistema debe poder levantarse localmente con `docker-compose up`
-- ✅ Sistema debe poder desplegarse a GCP con Terraform
+- ✅ Sistema levantable localmente con `docker-compose up`
+- ✅ Sistema desplegable a GCP con Terraform
 
-**Servicios GCP esperados** (mínimo):
-- GKE o Cloud Run para los agentes
-- Algún sistema de mensajería
+**Servicios GCP implementados**:
+- Cloud Run para los agentes
+- Pub/Sub para mensajería
 - Almacenamiento de contexto
 - Secret Manager para API keys
 
 ### 6. Observabilidad, Logs y Métricas
 
-El sistema debe tener **visibilidad completa** de todo lo que sucede. Este es un requisito crítico para producción.
+El sistema tiene **visibilidad completa** de todo lo que sucede.
 
-#### Logs Requeridos:
-- ✅ **Logs estructurados** (JSON format recomendado)
+#### Logs Implementados:
+- ✅ **Logs estructurados** (JSON format)
 - ✅ **Logs de cada agente** con:
   - Requests recibidos y responses enviados
   - Decisiones tomadas (qué agente invocar, por qué)
@@ -117,7 +117,7 @@ El sistema debe tener **visibilidad completa** de todo lo que sucede. Este es un
 - ✅ Timestamps en cada paso del proceso
 - ✅ Tracking de qué agentes participaron en cada request
 
-#### Métricas a Implementar:
+#### Métricas Implementadas:
 - ✅ **Performance**:
   - Latencia por agente (P50, P95, P99)
   - Tiempo de procesamiento de documentos
@@ -138,38 +138,35 @@ El sistema debe tener **visibilidad completa** de todo lo que sucede. Este es un
   - Tamaño de mensajes en queue
   - Conexiones activas
 
-#### Implementación Esperada:
+#### Implementación:
 - Logs a stdout/stderr (para captura por Docker/K8s)
 - Formato estructurado para fácil parsing
 - Levels apropiados (DEBUG, INFO, WARNING, ERROR, CRITICAL)
-- Rotación de logs considerada
-- Dashboard o manera de visualizar métricas (puede ser simple)
+- Dashboard Grafana para visualización de métricas
+- Prometheus para recolección de métricas
 
-**Justificación Requerida**:
-Documenta **por qué** elegiste las herramientas/approach específico para observabilidad.
+## 🚀 Componentes del Proyecto
 
-## 🚀 Entregables
-
-### 1. Código Fuente (Obligatorio)
+### 1. Código Fuente
 
 ```
-tu-proyecto/
+proyecto/
 ├── agents/                 # Código de los agentes
-├── shared/                 # Código compartido
-├── infrastructure/         # Terraform configs
+├── libs/shared/           # Código compartido
+├── infrastructure/        # Terraform configs
 ├── docker/                # Dockerfiles
-├── tests/                 # Tests (al menos básicos)
+├── tests/                 # Tests
 ├── docker-compose.yml     # Para desarrollo local
 └── README.md              # Instrucciones de uso
 ```
 
-### 2. Documentación (Obligatorio)
+### 2. Documentación
 
-Debes documentar:
+**Documentación incluida**:
 
 **a) Arquitectura del Sistema**
 - Diagrama de arquitectura
-- Decisiones de diseño y **por qué las tomaste**
+- Decisiones de diseño y justificaciones
 - Flujos de comunicación entre agentes
 - Trade-offs considerados
 
@@ -178,35 +175,38 @@ Debes documentar:
 - Cómo deployar a GCP
 - Variables de entorno requeridas
 
-**c) Explicación de Migración a Vertex AI**
-- Cómo migrarias de API Key a Vertex AI
-- Qué cambios serían necesarios
+**c) Migración a Vertex AI**
+- Proceso de migración de API Key a Vertex AI
+- Cambios necesarios
 - Estrategia de deployment sin downtime
 
-### 3. Demo Funcional (Obligatorio)
+### 3. Demostración Funcional
 
-Debes demostrar:
-- ✅ Sistema funcionando localmente
-- ✅ Al menos 2 casos de uso:
+El sistema demuestra:
+- ✅ Funcionamiento local
+- ✅ Casos de uso implementados:
   1. Procesamiento de un documento
   2. Colaboración entre agentes (documento + research)
-- ✅ **Logs visibles** que muestren:
+- ✅ **Logs visibles** que muestran:
   - Comunicación inter-agente
   - Flujo completo de la request
   - Métricas capturadas (llamadas API, tiempos, etc.)
-  - Manejo de errores (simula un error para mostrar logging)
+  - Manejo de errores
 
-### 4. Tests (Deseable)
+### 4. Tests
 
 - Tests unitarios de componentes críticos
-- Al menos un test de integración inter-agente
+- Tests de integración inter-agente
 
 ---
 
-## 📞 Contacto
+## 📞 Uso del Sistema
 
-Para preguntas o clarificaciones durante la prueba, no dudes en contactarnos.
+Para instrucciones de uso, ver:
+- [README.md](README.md) - Guía de inicio rápido
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) - Despliegue completo
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) - Arquitectura detallada
 
 ---
 
-**¡Buena suerte! Esperamos ver tu solución. 🚀**
+**Sistema de demostración de arquitectura multi-agente con Google ADK**

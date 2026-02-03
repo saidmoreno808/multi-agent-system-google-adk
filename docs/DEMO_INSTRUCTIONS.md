@@ -16,7 +16,6 @@ docker-compose up -d --build
 docker-compose ps
 ```
 
-**Screenshot 1:** Captura de `docker-compose ps` mostrando todos los servicios activos
 
 ## Paso 2: Ejecutar la Demo
 
@@ -49,7 +48,6 @@ python demo_funcional.py --error
 python demo_funcional.py --metrics
 ```
 
-## Paso 3: Screenshots Requeridos
 
 ### 3.1 Sistema Funcionando (Health Checks)
 ```bash
@@ -57,7 +55,7 @@ curl http://localhost:8011/health
 curl http://localhost:8012/health
 curl http://localhost:8013/health
 ```
-**Screenshot 2:** Respuestas de health checks de los 3 agentes
+
 
 ### 3.2 Procesamiento de Documento
 ```bash
@@ -68,7 +66,6 @@ echo "Este es un documento de prueba con información financiera importante." > 
 curl -X POST http://localhost:8012/process \
   -F "file=@test.txt"
 ```
-**Screenshot 3:** Respuesta del análisis de documento
 
 ### 3.3 Colaboración entre Agentes
 ```bash

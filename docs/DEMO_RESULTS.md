@@ -1,5 +1,5 @@
 # Resultados de Demo Funcional
-## Sistema Multi-Agente ADK DEACERO
+## Sistema Multi-Agente ADK
 
 **Fecha de Ejecucion:** 2026-01-26
 **Estado General:** ✅ APROBADO (9/9 casos exitosos)
@@ -62,16 +62,16 @@ Mi proceso es:
 
 ### 3. Procesamiento de Documento ✅
 
-**Documento procesado:** documento_colaboracion.txt (Reporte Estrategico DEACERO)
+**Documento procesado:** documento_colaboracion.txt (Reporte Estratégico Empresarial)
 
 **Analisis generado:**
-- **Resumen ejecutivo:** Implementacion de IA generativa para manufactura de acero
+- **Resumen ejecutivo:** Implementacion de IA generativa para manufactura industrial
 - **Puntos clave identificados:**
   - Mantenimiento predictivo de maquinaria
   - Control de calidad con vision por computadora
   - Optimizacion de cadena de suministro
   - Chatbots para clientes B2B
-- **Entidades mencionadas:** DEACERO, Google Vertex AI, Computer Vision, LLMs
+- **Entidades mencionadas:** Empresa Manufacturing, Google Vertex AI, Computer Vision, LLMs
 - **Tecnologias a evaluar:** Vertex AI, Computer Vision, LLMs
 
 ### 4. Investigacion Profunda ✅
@@ -220,14 +220,14 @@ Las tecnologias a evaluar mencionadas en el documento son:
 **Paso 3: Segunda query (mismo session_id)**
 ```bash
 curl -X POST http://localhost:8012/query \
-  -d '{"query": "Cual es el siguiente paso inmediato que debe tomar DEACERO?"}'
+  -d '{"query": "Cual es el siguiente paso inmediato recomendado?"}'
 ```
 
 **Response:**
 ```
 El siguiente paso inmediato es:
 Realizar una investigacion de mercado sobre casos de exito previos
-de implementacion de IA en la industria del acero.
+de implementacion de IA en la industria manufacturera.
 ```
 
 **Log de contexto cargado:**

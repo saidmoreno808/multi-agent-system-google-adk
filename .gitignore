@@ -44,8 +44,6 @@ venv.bak/
 # ===========================================
 .idea/
 .vscode/
-.claude/
-.agent/
 *.swp
 *.swo
 *~

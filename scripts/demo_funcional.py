@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 =============================================================================
-DEMO FUNCIONAL - SISTEMA MULTI-AGENTE ADK DEACERO
+DEMO FUNCIONAL - SISTEMA MULTI-AGENTE ADK
 =============================================================================
-Este script ejecuta las pruebas de demostración requeridas en PRUEBA_TECNICA.md
+Este script ejecuta las pruebas de demostración del sistema multi-agente
 
 Casos de uso:
 1. Sistema funcionando localmente (health checks)
@@ -588,10 +588,9 @@ def run_full_demo():
     print(f"""
 {Colors.HEADER}{Colors.BOLD}
 ╔══════════════════════════════════════════════════════════════════════╗
-║          DEMO FUNCIONAL - SISTEMA MULTI-AGENTE ADK DEACERO           ║
+║            DEMO FUNCIONAL - SISTEMA MULTI-AGENTE ADK                 ║
 ║                                                                      ║
-║  Este demo ejecuta todos los casos de uso requeridos en              ║
-║  PRUEBA_TECNICA.md para validar el sistema.                          ║
+║  Este demo ejecuta todos los casos de uso del sistema.              ║
 ╚══════════════════════════════════════════════════════════════════════╝
 {Colors.END}
 """)
